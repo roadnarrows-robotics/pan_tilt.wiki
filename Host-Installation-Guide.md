@@ -141,7 +141,7 @@ roscore
 
 Now run the following script. A graphical interface should pop-up. It will not connect to the Pan-Tilt, so no state information is displayed.
 ```bash
-rosrun pan_tilt_control pan_tilt_panel
+rosrun pan_tilt_control pan_tilt_control
 ```
 
 For any ROS node to run, the ROS master must be running.
