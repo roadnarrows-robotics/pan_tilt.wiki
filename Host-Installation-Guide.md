@@ -4,7 +4,8 @@ must be performed once.</b>
 
 This page provides detailed configuration and installation instructions for the Pan-Tilt ROS interface on a development host machine.
 
-The Pan-Tilt ROS packages are supported under Ubuntu Linux 12.04 (64 bit).
+The Pan-Tilt ROS packages are supported under Ubuntu Linux Trusty 14.04
+(64 bit).
 Effective use of the Pan-Tilt software requires a working knowledge of Linux
 and the BASH command line. If you're new to Linux, git/github, or the
 BASH command line - visit these pages first to get your bearings: 
@@ -12,27 +13,23 @@ BASH command line - visit these pages first to get your bearings:
 * [Setup Git](https://help.github.com/articles/set-up-git)
 * [linuxcommand.org](http://www.linuxcommand.org/)
 
-### &#9654; Step One: Install Ubuntu 12.04 (64-Bit)
-**Instructions for installing Ubuntu 12.04 (Long Term Support LTS) 64-Bit can be found here:**
+### &#9654; Step One: Install Ubuntu 14.04 (64-Bit)
+**Instructions for installing Ubuntu 14.04 (Long Term Support LTS) 64-Bit can be found here:**
   * [http://www.ubuntu.com/download/desktop](http://www.ubuntu.com/download/desktop) - (be sure to install the 64 bit version!)
 
-### &#9654; Step Two: Install ROS Groovy
+### &#9654; Step Two: Install ROS Indigo
 **Instructions for installing ROS on you new Ubuntu System can be found here:**
-  * [http://www.ros.org/wiki/groovy/Installation/Ubuntu](http://www.ros.org/wiki/groovy/Installation/Ubuntu)
+  * [http://www.ros.org/wiki/indigo/Installation/Ubuntu](http://www.ros.org/wiki/indigo/Installation/Ubuntu)
 
-Be sure to install additional utilities for the _catkin_ build system...
+Some additional utilities for the _catkin_ build system...
+... the ROS [_MoveIt!_](http://moveit.ros.org) motion planning framework...
 ``` bash 
-sudo apt-get install python-wstool
-```
-
-... and the ROS [_MoveIt!_](http://moveit.ros.org/wiki/MoveIt!) motion planning framework...
-``` bash 
-sudo apt-get install ros-groovy-moveit-full ros-groovy-robot-model-visualization
+sudo apt-get install ros-indigo-moveit-full
 ```
 
 ... _and_ the control-msgs package
 ``` bash 
-sudo apt-get install ros-groovy-control-msgs
+sudo apt-get install ros-indigo-control-msgs
 ```
 
 ... don't forget to run rosdep...
@@ -43,12 +40,12 @@ rosdep update
 
 ... and finally, source the ROS configuration files:
 ``` bash 
-source /opt/ros/groovy/setup.bash
+source /opt/ros/indigo/setup.bash
 ```
 
 **Recommended**: If you want the ROS setup.bash script to be sourced automatically whenever a new terrminal is opened, add the previous command to the end of your .bashrc.
 ``` bash
-echo "source /opt/ros/groovy/setup.bash" >> ~/.bashrc
+echo "source /opt/ros/indigo/setup.bash" >> ~/.bashrc
 ```
 **Before moving on, please follow some of the [ROS Tutorials](http://www.ros.org/wiki/ROS/Tutorials).**
 
@@ -62,7 +59,7 @@ wget -O - http://roadnarrows.com/packages.roadnarrows.key | sudo apt-key add -
 
 Add the RoadNarrows repository to your list of apt-get sources
 ``` bash
-sudo sh -c "echo 'deb [arch=amd64] http://roadnarrows.com/distro/apt precise main' > /etc/apt/sources.list.d/rnr.sources.list" 
+sudo sh -c "echo 'deb [arch=amd64] http://roadnarrows.com/distro/apt trusty main-trusty' > /etc/apt/sources.list.d/rnr.sources.list" 
 ```
 
 Update the apt cache
@@ -72,43 +69,12 @@ sudo apt-get update
 
 Install the required RoadNarrows packages
 ``` bash
-sudo apt-get install rnr-dynamixel-dev rnr-peripherals-dev
+sudo apt-get install rnr-pantilt-dev rnr-peripherals-dev
 ```
 
 Also install the python-imaging libraries for GUI support.
 ```bash
 sudo apt-get install python-imaging python-imaging-tk
-```
-
-#### Sub-Step 1: Compiling - Linking Fix-Ups 
-The next two sub-steps will be automated in the future. But for now require
-manual execution.
-
-Download and install the dynamic linker configuration file and update the
-system cache.
-``` bash
-sudo wget -P /etc/ld.so.conf.d http://roadnarrows.com/distro/extras/rnr.conf
-sudo ldconfig
-```
-
-Download and install the rnr-config.cmake file. This file informs RoadNarrows
-ROS packages where the RoadNarrows system libraries reside.
-```bash
-sudo wget -P /usr/local/lib/cmake/rnr http://roadnarrows.com/distro/extras/rnr-config.cmake
-```
-
-#### Sub-Step 2: Hot Plug-In Device Manager Rules (Optional)
-When the Pan-Tilt is plugged into the host computer, a `/dev/ttyUSBn` serial
-USB device is created. Typically `n` is 0, but can be other integer values.
-Depending on the host system configuration, the device may not be read/writable
-by the user. Create and edit the following rule to the `udev` system:
-```bash
-sudo vi /etc/udev/rules.d/55-rn-dyna.rules
-# dynabus device
-ATTRS{idProduct}=="6001",ATTRS{idVendor}=="0403",MODE="666",SYMLINK+="dynabus"
-<WRITE-QUIT>
-
-
 ```
 
 Finally - You are ready to install the Pan-Tilt ROS packages!!!
@@ -131,7 +97,7 @@ Clone the required ROS packages inside the catkin_rnr/src directory
 ``` bash
 git clone http://github.com/roadnarrows-robotics/pan_tilt
 git clone http://github.com/roadnarrows-robotics/peripherals
-git clone https://github.com/ros-industrial/industrial_core --branch groovy-devel
+git clone https://github.com/ros-industrial/industrial_core --branch indigo-devel
 ```
 
 Build the Pan-Tilt ROS packages:
@@ -153,7 +119,7 @@ echo "source ~/catkin_rnr/devel/setup.bash" >> ~/.bashrc
 Or copy-paste the following shell snippet to the bottom of your .bashrc:
 ``` bash
 # ROS environment
-ros_base=/opt/ros/groovy
+ros_base=/opt/ros/indigo
 ros_ws=~/catkin_rnr
 if [[ -f ${ros_ws}/devel/setup.bash ]]
 then
