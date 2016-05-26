@@ -1,28 +1,39 @@
-## Prerequisites
-* The software installation procedures must have completed. (See [Host Installation Guide](https://github.com/roadnarrows-robotics/pan_tilt/wiki/Host-Installation-Guide))
+# Host Software Updates
+&#8962; [**Home**](https://github.com/roadnarrows-robotics/pan_tilt/wiki)<br>
+&#8678; [**Back**](https://github.com/roadnarrows-robotics/pan_tilt/wiki/Installation)<br>
 
-### &#9654; Step One: Update RoadNarrows System SDK Dependencies
+**Target: Pan-Tilt Networked Host**
+
+## Prerequisites
+* Software upgrade requires Pan-Tilt to have network connectivity and
+DNS services.
+
+### &#9654; 1. Update RoadNarrows SDK Dependencies
 RoadNarrows maintains a debian package repository for their core software
-libraries. Depending on you Ubuntu configuration, the RoadNarrows System SDK
-packages may be semi-automatically install.
+applications, libraries, and interface files.
+Depending on you Ubuntu configuration, the RoadNarrows SDKs
+may be semi-automatically upgraded.
+``` bash
+sudo apt-get update
+```
 
 Update the required RoadNarrows packages
 ``` bash
-sudo apt-get install rnr-pantilt-dev rnr-peripherals-dev
+sudo apt-get upgrade rnr-pantilt-dev rnr-peripherals-dev
 ```
 
-### &#9654; Step Two: Installing the Pan-Tilt ROS packages
-
-Update to latest source:
+### &#9654; 2. Update Pan-Tilt ROS
+Update to latest sources.
 ``` bash
-cd ~/catkin_rnr/src/peripherals
+cd ~/catkin_rnr/indigo/src/peripherals
 git pull
-cd ~/catkin_rnr/src/pan_tilt
+cd ~/catkin_rnr/indigo/src/pan_tilt
 git pull
 ```
 
+#### &#10143; 2.1 Build
 Build the Pan-Tilt ROS packages:
 ``` bash
-cd ~/catkin_rnr
+cd ~/catkin_rnr/indigo
+rm -fr build/ devel/  # optionally clean any state
 catkin_make
-```
